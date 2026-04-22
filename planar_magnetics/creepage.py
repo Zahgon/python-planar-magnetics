@@ -28,7 +28,7 @@ class Classification(Enum):
     # this makes sure that the description is read-only
     @property
     def description(self):
-        return self._description_
+        pass
 
 
 # Creepage table

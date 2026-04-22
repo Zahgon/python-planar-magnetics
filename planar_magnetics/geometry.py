@@ -66,25 +66,17 @@ class Point:
 
     def rotate_about(self, about: Point, angle: float):
         """Rotate a point around a reference point"""
-
-        delta = self - about
-        r = abs(delta)
-        a = math.atan2(delta.y, delta.x)
-        x = r * math.cos(a + angle)
-        y = r * math.sin(a + angle)
-        return Point(x, y)
+        pass
 
     def mirror_x(self):
-        return Point(self.x, -self.y)
+        pass
 
     def mirror_y(self):
-        return Point(-self.x, self.y)
+        pass
 
 
 def point_from_polar(radius, angle):
-    x = radius * math.cos(angle)
-    y = radius * math.sin(angle)
-    return Point(x, y)
+    pass
 
 
 @dataclass
@@ -137,35 +129,19 @@ class Arc:
 
     def rotate(self, angle: float):
         """Rotate an arc about its center"""
-        return Arc(
-            self.center, self.radius, self.start_angle + angle, self.end_angle + angle
-        )
+        pass
 
     def rotate_about(self, about: Point, angle: float):
         """Rotate an arc around a reference point"""
-
-        # calculate the new center for the arc
-        center = self.center.rotate_about(about, angle)
-
-        return Arc(
-            center, self.radius, self.start_angle + angle, self.end_angle + angle
-        )
+        pass
 
     def mirror_x(self):
         """Mirror across the x axis"""
-        center = self.center.mirror_x()
-        start_angle = -self.start_angle
-        end_angle = -self.end_angle
-
-        return Arc(center, self.radius, start_angle, end_angle)
+        pass
 
     def mirror_y(self):
         """Mirror across the x axis"""
-        center = self.center.mirror_y()
-        start_angle = math.pi - self.start_angle
-        end_angle = math.pi - self.end_angle
-
-        return Arc(center, self.radius, start_angle, end_angle)
+        pass
 
     def interpolate(self, max_angle: float = math.pi / 36):
         """Create a PWL approximation of the arc with a list of points"""
@@ -195,13 +171,7 @@ class Arc:
 
     def add_to_dxf_model(self, modelspace):
         """Add Arc to DXF model"""
-
-        modelspace.add_arc(
-            center=(self.center.x, self.center.y),
-            radius=self.radius,
-            start_angle=self.start_angle,
-            end_angle=self.end_angle,
-        )
+        pass
 
 
 @dataclass
@@ -234,33 +204,15 @@ class Polygon:
 
     def mirror_x(self):
         """Mirror the polygon about the x-axis"""
-
-        return Polygon(
-            [point.mirror_x() for point in self.points],
-            self.layer,
-            self.width,
-            self.fill,
-        )
+        pass
 
     def mirror_y(self):
         """Mirror the polygon about the x-axis"""
-
-        return Polygon(
-            [point.mirror_y() for point in self.points],
-            self.layer,
-            self.width,
-            self.fill,
-        )
+        pass
 
     def rotate_about(self, about: Point, angle: float):
         """Rotate a poygon around a reference point"""
-
-        return Polygon(
-            [point.rotate_about(about, angle) for point in self.points],
-            self.layer,
-            self.width,
-            self.fill,
-        )
+        pass
 
     def to_poly_path(self):
         """Create a true arc polypath"""
@@ -303,27 +255,7 @@ class Polygon:
         self, z=0, closed=True, freecad_path: str = "C:/Program Files/FreeCAD 0.19/bin"
     ):
         """Convert the polygon to a FreeCAD Wire"""
-
-        # try and import the FreeCAD python extension
-        try:
-            import sys
-
-            sys.path.append(freecad_path)
-            import FreeCAD as cad
-        except Exception:
-            raise ImportError("You must have FeeCAD installed")
-        import Part
-
-        # first covert the polygon into a simple path of points
-        points = self.to_pwl_path()
-
-        verts = [cad.Vector(p[0], p[1], z) for p in points]
-
-        if closed:
-            if verts[0] != verts[-1]:
-                verts.append(verts[0])
-
-        return Part.makePolygon(verts)
+        pass
 
     def to_dxf(
         self,
@@ -340,13 +272,7 @@ class Polygon:
             encoding: override default encoding as Python encoding string like ``'utf-8'``
             fmt: ``'asc'`` for ASCII DXF (default) or ``'bin'`` for Binary DXF
         """
-        import ezdxf
-
-        doc = ezdxf.new(version)
-        msp = doc.modelspace()
-        path = self.to_poly_path()
-        msp.add_lwpolyline(path, close=True)
-        doc.saveas(filename, encoding, fmt)
+        pass
 
     def plot(self, ax=None, max_angle: float = math.pi / 36):
         """Create a plot preview of the polygon"""

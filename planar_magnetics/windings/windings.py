@@ -34,9 +34,7 @@ class Winding:
 
     def rotate(self, angle: float):
         """Rotate a winding about its center"""
-        rotated = self
-        rotated.polygon = self.polygon.rotate_about(self.at, angle)
-        return rotated
+        pass
 
     def plot(self, ax=None, max_angle: float = math.pi / 36):
         self.polygon.plot(ax, max_angle)
@@ -56,8 +54,7 @@ class Winding:
             encoding: override default encoding as Python encoding string like ``'utf-8'``
             fmt: ``'asc'`` for ASCII DXF (default) or ``'bin'`` for Binary DXF
         """
-
-        self.polygon.to_dxf(filename, version, encoding, fmt)
+        pass
 
     def __str__(self):
         """Print KiCAD S-Expression of the spiral.  Assumes units are mm."""

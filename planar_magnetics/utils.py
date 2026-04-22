@@ -18,8 +18,7 @@ def weight_to_thickness(weight: float):
 
 def dcr_of_sheet(thickness: float, width: float, length: float, rho: float = 1.68e-8):
     """Calculate the resistance of a rectangular sheet"""
-    resistance = 1e3 * (length * rho) / (width * thickness)
-    return resistance
+    pass
 
 
 def dcr_of_annulus(

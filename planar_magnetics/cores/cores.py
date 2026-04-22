@@ -20,36 +20,7 @@ def calculate_core_extension(area: float, radius: float, opening_width: float) -
     Returns:
         float: The required extension
     """
-
-    # first, calculate the area of a single leg with no extension
-    start_angle = math.asin((opening_width / 2) / radius)
-    end_angle = PI_OVER_TWO - start_angle
-
-    x = math.sqrt(radius**2 - (opening_width / 2) ** 2)
-
-    # start with the area of the square from the center to the corner
-    min_leg_area = x**2
-
-    # subtract the opening triangles
-    min_leg_area -= x * opening_width / 2
-
-    # subtract the arc
-    min_leg_area -= ((end_angle - start_angle) / TWO_PI) * (math.pi * radius**2)
-
-    # calculated the required extension area
-    extension_area = area / 4 - min_leg_area
-
-    # if the minimum leg area is already sufficient, then just return 0
-    if extension_area <= 0:
-        return 0
-
-    # calculate the minimum width of the leg
-    x = radius * (math.cos(start_angle) - math.cos(end_angle))
-
-    # solve for the extension using the quadratic equasion
-    extension = (-2 * x + math.sqrt(4 * x**2 + 4 * extension_area)) / 2
-
-    return extension
+    pass
 
 
 class Core:
@@ -120,15 +91,7 @@ class Core:
         self, B: float, f: float, ferrite: Ferrite = N96, temperature: float = 25
     ):
         """Calculate the coreloss using steinmetz parameters"""
-
-        # This is not tested, so raise error
-        raise NotImplementedError
-
-        k, alpha, beta = ferrite.get_steinmetz_parameters(temperature)
-
-        Pv = k * f**alpha * B**beta
-
-        return Pv * self.volume
+        pass
 
     def to_parts(
         self,
